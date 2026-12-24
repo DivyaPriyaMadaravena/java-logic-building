@@ -1,0 +1,56 @@
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+public class LinkedListReversal {
+    
+    public Node reverseIterative(Node head) {
+        Node prev = null;
+        Node curr = head;
+        Node next = null;
+
+        while (curr != null) {
+            next = curr.next;   // 1. Save the next node
+            curr.next = prev;   // 2. Reverse the current nodes pointer
+            prev = curr;        // 3. Move prev one step forward
+            curr = next;        // 4. Move curr one step forward
+        }
+        
+        // prev becomes the new head of the reversed list
+        return prev; 
+    }
+
+    // Helper method to print the list
+    public void printList(Node head) {
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data + " -> ");
+            temp = temp.next;
+        }
+        System.out.println("null");
+    }
+
+    public static void main(String[] args) {
+        LinkedListReversal list = new LinkedListReversal();
+        
+        // Creating a sample list: 1 -> 2 -> 3 -> 4 -> null
+        Node head = new Node(1);
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        head.next.next.next = new Node(4);
+
+        System.out.print("Original: ");
+        list.printList(head);
+
+        head = list.reverseIterative(head);
+
+        System.out.print("Reversed: ");
+        list.printList(head);
+    }
+}
